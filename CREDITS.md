@@ -321,6 +321,7 @@ This page lists all the individual contributions to the project by their author.
   - Animation light flash
   - AI trigger condition type extension
   - Distance-based weapon damage modifier
+  - `MultiWeapon` per weapon turret
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption
@@ -820,6 +821,7 @@ This page lists all the individual contributions to the project by their author.
   - Fix the bug where slaves responded to cheer events while enslaved
   - Fix a bug where a refactor of the fix for building laser weapon parameter reading accidentally caused `LaserThickness` of `IsHouseColor` lasers to become ineffective
   - Fix a bug where an error in Attacking Allies customization at the weapon level broke vanilla behavior that lets weapons with `Sonic` warheads get an attack cursor on parasitized friendly units
+  - Allow TerrainType to use `Foundation=Custom`
 - **Ollerus**:
   - Build limit group enhancement
   - Customizable rocker amplitude
