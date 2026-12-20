@@ -317,6 +317,7 @@ This page lists all the individual contributions to the project by their author.
   - `Arcing` weapon rangefinding fix
   - AI superweapon targeting improvements
   - Subterranean unit detection animation
+  - Randomized particle images
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption
