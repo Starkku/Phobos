@@ -320,6 +320,7 @@ This page lists all the individual contributions to the project by their author.
   - Randomized particle images
   - `MultiWeapon` per weapon turret
   - Distance-based weapon damage modifier
+  - Animation light flash
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption
