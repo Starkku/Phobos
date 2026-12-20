@@ -319,6 +319,7 @@ This page lists all the individual contributions to the project by their author.
   - Subterranean unit detection animation
   - Randomized particle images
   - `MultiWeapon` per weapon turret
+  - Distance-based weapon damage modifier
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption

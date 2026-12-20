@@ -2081,6 +2081,7 @@ PreserveCSFWhitespace=false      ; boolean
 - [Subterranean unit detection animation](New-or-Enhanced-Logics.md#subterranean-unit-detection-animation) by Starkku
 - [Randomized ParticleType images](Fixed-or-Improved-Logics.md#randomized-particle-images) (by Starkku)
 - [`MultiWeapon` per-Weapon turret change](New-or-Enhanced-Logics.md#multi-weapon) (by Starkku)
+- [Distance-based weapon damage modifier](New-or-Enhanced-Logics.md#distance-based-weapon-damage-modifier) (by Starkku)
 
 #### Vanilla fixes:
 - Fixed the bug that buildings with passengers cannot unload via the Deploy hotkey or command bar button (by Noble_Fish)
