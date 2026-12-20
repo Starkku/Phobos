@@ -318,6 +318,7 @@ This page lists all the individual contributions to the project by their author.
   - AI superweapon targeting improvements
   - Subterranean unit detection animation
   - Randomized particle images
+  - `MultiWeapon` per weapon turret
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption
