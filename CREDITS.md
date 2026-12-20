@@ -316,6 +316,7 @@ This page lists all the individual contributions to the project by their author.
   - Attached animation draw offset customizations
   - `Arcing` weapon rangefinding fix
   - AI superweapon targeting improvements
+  - Subterranean unit detection animation
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption
