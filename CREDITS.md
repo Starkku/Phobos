@@ -321,6 +321,7 @@ This page lists all the individual contributions to the project by their author.
   - `MultiWeapon` per weapon turret
   - Distance-based weapon damage modifier
   - Animation light flash
+  - AI trigger condition type extension
 - **Morton (MortonPL)**:
   - `XDrawOffset` for animations
   - Shield passthrough & absorption
