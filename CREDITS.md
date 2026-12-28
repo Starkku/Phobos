@@ -412,6 +412,10 @@ This page lists all the individual contributions to the project by their author.
   - Misc code refactor & maintenance, CN doc fixes, bugfixes
   - Show game time
   - Fix mission music not remembered on load from retry dialog
+  - Fix missing pressed visual feedback on owner-drawn menu and dialog buttons
+  - Fix incorrect lighting after loading a saved game
+  - Skip drawing tooltips with empty or whitespace-only text
+  - Properly fix Retint trigger actions and reclaim unused terrain `LightConvertClass` drawers
 - **FlyStar**:
   - Campaign load screen PCX support
   - New condition for automatic self-destruction logic when TechnoTypes exist/don't exist
@@ -469,7 +473,6 @@ This page lists all the individual contributions to the project by their author.
   - Ares' Chrono Prisons / Abductors Expansion
   - Fix an issue where vehicles affected by warheads with `IsLocomotor=yes` would have their effects interrupted when deactivated or reactivated
   - Fix an issue where Engineers and Spies might not be able to enter target buildings properly when executing vanilla's attack script
-  - Fix incorrect lighting after loading a saved game
   - AI script action to `10105 Reapir Building at Waypoint`
 - **NetsuNegi**:
   - Forbidding parallel AI queues by type
@@ -610,6 +613,7 @@ This page lists all the individual contributions to the project by their author.
   - Fix the bug where passengers created by `InitialPayload` fail to participate in the transport squad reachability check
   - Fix the bug that `IsLocomotor` warhead won't consider deploying units or moving jumpjet units on detonation
   - Fix the bug that techno cannot use correct palette when disguise as terrain or overlay
+  - Fix the bug that spawns won't stop attack when spawner has stopped by some reason (etc. temporal warhead)
 - **Apollo** - Translucent SHP drawing patches
 - **ststl**:
   - Customizable `ShowTimer` priority of superweapons
@@ -1062,3 +1066,4 @@ This page lists all the individual contributions to the project by their author.
   - Raise the 16 nodes limit for planning node mode and the 128 total unit limit for a planning order to 256
 - **GreyVacuum** - Fix the save list of the "Load Game" dialog opened from the mission-failure retry dialog being misplaced because its position was calculated in screen coordinates instead of the dialog's client coordinates
 - **TTopoo** - Fix zero damage to elevated deployed infantry when using Ares
+- **MiaoGua** - Fix an out of bound crash during the update of threat values

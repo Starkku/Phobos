@@ -7,8 +7,7 @@ This page describes all ingame logics that are fixed or improved in Phobos witho
 - Fixed the bug that GameModeOptions are not correctly saved. For example, `BuildOffAlly` is corrupted after load a save.
 - Fixed the bug that light tint created by buildings can never be removed (light tint persists even if the building is destroyed/sold) after loading a game
 - Fixed the bug when reading a map which puts `Preview(Pack)` after `Map` lead to the game fail to draw the preview
-- Fixed the bug when retinting map lighting with a map action corrupted light sources.
-  - Due to performance considerations, this fix may be disabled by setting `[AudioVisual] -> UseRetintFix=no` in `rulesmd.ini`.
+- Fixed the bug when retinting map lighting with a map action corrupted light sources, double-scaled non-white map brightness, or permanently leaked unused terrain `LightConvertClass` drawers.
 - Fixed the bug when deploying mindcontrolled vehicle into a building permanently transferred the control to the house which mindcontrolled it.
 - Fixed the bug when capturing a mind-controlled building with an engineer fail to break the mind-control link.
 - Removed the `EVA_BuildingCaptured` event when capturing a building considered as a vehicle.
@@ -350,6 +349,7 @@ This page describes all ingame logics that are fixed or improved in Phobos witho
 - Fixed the bug that `IsLocomotor` warhead won't consider deploying units or moving jumpjet units on detonation.
 - Fixed incorrect lighting after loading a saved game.
 - When entering a transport, the passengers' planning nodes won't be cleared and can follow its order after unloading. This can now be prevented by setting `[General] -> Passengers.KeepPlanningNode` to false.
+- Fixed the bug that spawns won't stop attack when spawner has stopped by some reason (etc. temporal warhead).
 
 ## Fixes / interactions with other extensions
 

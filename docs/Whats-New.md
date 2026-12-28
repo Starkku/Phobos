@@ -2107,6 +2107,9 @@ PreserveCSFWhitespace=false      ; boolean
 - Fixed the issue where the AI-triggered reachability check incorrectly rejects reachable transport teams that are summarized as having `MovementZone` of `Amphibious`, `AmphibiousCrusher`, `AmphibiousDestroyer`, or `Fly` (by Noble_Fish)
 - Fixed the issue where AI triggers also perform reachability checks on teams that only execute guard, wait, or auxiliary script actions (by Noble_Fish)
 - Fixed incorrect lighting after loading a saved game (by Trsdy)
+- Tooltips with empty or whitespace-only text are no longer drawn (by Trsdy)
+- Properly fixed Retint trigger actions corrupting light sources, double-scaling non-white maps, and leaking unused terrain `LightConvertClass` drawers (by Trsdy)
+  - Removed the obsolete `[AudioVisual] -> UseRetintFix` toggle.
 
 #### Phobos fixes:
 - Fixed a game crash when parsing string list with null entry (by Ollerus)
@@ -2123,6 +2126,7 @@ PreserveCSFWhitespace=false      ; boolean
 - Fixed wrong house check of `DisguiseBlinkingVisibility` and animation's `VisibleTo` (by Ollerus)
 - Fixed parasites that are not vehicles (e.g. infantry with a `Parasite=yes` warhead) reading `Parasite.AllowWaterExit` from invalid memory, which made them randomly survive or die when leaving a destroyed victim and caused desyncs (by FS-21)
 - Fixed the bug that techno cannot use correct palette when disguise as terrain or overlay (by NetsuNegi)
+- Fixed missing pressed visual feedback on owner-drawn menu and dialog buttons caused by process-wide Common Controls v6 activation; visual styles are now scoped to the crash dialog (by Trsdy)
 
 #### Fixes / interactions with other extensions:
 - Allowed `SW.ShowCameo` and `SW.ManualFire` to work independently of `SW.AutoFire` (by Noble_Fish)
@@ -2376,7 +2380,7 @@ PreserveCSFWhitespace=false      ; boolean
 - Reworked the extension system internals to form a class hierarchy mirroring the game's own, with centralized savegame serialization (by ZivDero)
 - [Customize the initial facing of buildings](Fixed-or-Improved-Logics.md#customize-the-initial-facing-of-buildings) (by Noble_Fish)
 - [New exception handler with a crash dialog, crash report and minidumps](Miscellanous.md#turning-offon-in-game-exception-handling) (by ZivDero, ported from Vinifera)
-- [Common Controls v6 visual styles for the game process](Miscellanous.md#visual-styles) (by ZivDero)
+- Common Controls v6 visual styles for the crash dialog (by ZivDero)
 - Global default value for `LeptonMindControlOffset` and `MindControlRingOffset` (by Noble_Fish)
 - [Customize crash spin multiplier](Fixed-or-Improved-Logics.md#customize-crash-spin-multiplier) (by NetsuNegi)
 - Add a defining for the auto death effect on whether it can trigger when in Limbo state (by Noble_Fish)
@@ -2575,12 +2579,14 @@ PreserveCSFWhitespace=false      ; boolean
 
 ##### Vanilla fixes:
 - Fixed the bug that `IsLocomotor` warhead won't consider deploying units or moving jumpjet units on detonation (by NetsuNegi)
+- Fixed the bug that spawns won't stop attack when spawner has stopped by some reason (etc. temporal warhead) (by NetsuNegi)
 
 ##### Phobos fixes:
 - Fixed mission music not remembered on load from retry dialog (by Trsdy)
 - Fixed the save list of the "Load Game" dialog opened from the mission-failure retry dialog being misplaced in windowed mode (by GreyVacuum)
 - Fixed buildings mind-controlled by the `123 Mind Control Base of...` trigger action reverting to their original owner when undeployed and crashing when deployed again (by Noble_Fish)
 - Fixed the bug where the building-level custom `BunkerROFMultiplier` was read from `BunkerROFMultMultiplier` (by Noble_Fish)
+- Fixed an issue where the `SpyEffect.RevealRadar` effect was broken (by FlyStar)
 
 #### 0.5-alpha3
 
@@ -3036,6 +3042,7 @@ PreserveCSFWhitespace=false      ; boolean
 - Fixed the bug that hover vehicle will sink if destroyed on bridge (by NetsuNegi)
 - Fixed the fact that when the selected unit is in a rearmed state, it can unconditionally use attack mouse on the target (by FlyStar)
 - Fixed pathfinding crashes (EIP 0x42A525, 0x42C507, 0x42C554) that happened on bigger maps due to too small pathfinding node buffer (by CrimRecya)
+- Fixed an out of bound crash during the update of threat values (by MiaoGua)
 
 #### Phobos fixes:
 - Fixed a few errors of calling for superweapon launch by `LaunchSW` or building infiltration (by Trsdy)

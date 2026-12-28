@@ -9,8 +9,9 @@
 #include <Ext/House/Body.h>
 #include <Ext/Sidebar/SWSidebar/SWSidebarClass.h>
 
-#include <sstream>
-#include <iomanip>
+#include <algorithm>
+#include <cstdlib>
+#include <limits>
 
 PhobosToolTip PhobosToolTip::Instance;
 
@@ -121,10 +122,66 @@ inline static int TickTimeToSeconds(int tickTime)
 	return tickTime / (60 / GameOptionsClass::Instance.GameSpeed);
 }
 
+static void AppendUnsignedInt(std::wstring& text, unsigned int value)
+{
+	wchar_t digits[10];
+	int count = 0;
+
+	do
+	{
+		digits[count++] = static_cast<wchar_t>(L'0' + value % 10u);
+		value /= 10u;
+	} while (value);
+
+	while (count)
+		text.push_back(digits[--count]);
+}
+
+static void AppendInt(std::wstring& text, int value)
+{
+	if (value < 0)
+	{
+		text.push_back(L'-');
+		AppendUnsignedInt(text, 0u - static_cast<unsigned int>(value));
+	}
+	else
+	{
+		AppendUnsignedInt(text, static_cast<unsigned int>(value));
+	}
+}
+
+static void AppendTimePair(std::wstring& text, int minutes, int seconds)
+{
+	if (minutes >= 0 && minutes < 10)
+		text.push_back(L'0');
+
+	AppendInt(text, minutes);
+	text.push_back(L':');
+
+	if (seconds >= 0 && seconds < 10)
+		text.push_back(L'0');
+
+	AppendInt(text, seconds);
+}
+
+static constexpr bool IsToolTipTextBlank(const wchar_t* text) noexcept
+{
+	if (!text)
+		return true;
+
+	while (*text == L' ' || (*text >= L'\t' && *text <= L'\r') || *text == L'\u00A0' || *text == L'\u3000')
+		++text;
+
+	return *text == L'\0';
+}
+
 void PhobosToolTip::HelpText_Techno(TechnoTypeClass* pType)
 {
 	if (!pType)
+	{
+		this->TextBuffer.clear();
 		return;
+	}
 
 	auto const pData = TechnoTypeExt::Fetch(pType);
 
@@ -134,26 +191,35 @@ void PhobosToolTip::HelpText_Techno(TechnoTypeClass* pType)
 
 	const int cost = pType->GetActualCost(HouseClass::CurrentPlayer);
 
-	std::wostringstream oss;
-	oss << pType->UIName << L"\n"
-		<< (cost < 0 ? L"+" : L"")
-		<< Phobos::UI::CostLabel << std::abs(cost) << L" "
-		<< Phobos::UI::TimeLabel
-		<< std::setw(2) << std::setfill(L'0') << nMin << L":"
-		<< std::setw(2) << std::setfill(L'0') << nSec;
+	this->TextBuffer.clear();
+	this->TextBuffer += pType->UIName;
+	this->TextBuffer += L"\n";
+
+	if (cost < 0)
+		this->TextBuffer += L'+';
+
+	this->TextBuffer += Phobos::UI::CostLabel;
+	AppendInt(this->TextBuffer, std::abs(cost));
+	this->TextBuffer += L' ';
+	this->TextBuffer += Phobos::UI::TimeLabel;
+	AppendTimePair(this->TextBuffer, nMin, nSec);
 
 	if (auto const nPower = this->GetPower(pType))
 	{
-		oss << L" " << Phobos::UI::PowerLabel;
+		this->TextBuffer += L' ';
+		this->TextBuffer += Phobos::UI::PowerLabel;
+
 		if (nPower > 0)
-			oss << L"+";
-		oss << std::setw(1) << nPower;
+			this->TextBuffer += L'+';
+
+		AppendInt(this->TextBuffer, nPower);
 	}
 
 	if (auto const pDesc = this->GetUIDescription(pData))
-		oss << L"\n" << pDesc;
-
-	this->TextBuffer = oss.str();
+	{
+		this->TextBuffer += L"\n";
+		this->TextBuffer += pDesc;
+	}
 }
 
 void PhobosToolTip::HelpText_Super(int swidx)
@@ -162,18 +228,19 @@ void PhobosToolTip::HelpText_Super(int swidx)
 	auto const pType = pSuper->Type;
 	auto const pData = SWTypeExt::Fetch(pType);
 
-	std::wostringstream oss;
-	oss << pType->UIName;
+	this->TextBuffer.clear();
+	this->TextBuffer += pType->UIName;
 	bool showSth = false;
 
 	if (const int nCost = std::abs(pData->Money_Amount))
 	{
-		oss << L"\n";
+		this->TextBuffer += L"\n";
 
 		if (pData->Money_Amount > 0)
-			oss << '+';
+			this->TextBuffer += L'+';
 
-		oss << Phobos::UI::CostLabel << nCost;
+		this->TextBuffer += Phobos::UI::CostLabel;
+		AppendInt(this->TextBuffer, nCost);
 		showSth = true;
 	}
 
@@ -181,14 +248,16 @@ void PhobosToolTip::HelpText_Super(int swidx)
 	if (rechargeTime > 0)
 	{
 		if (!showSth)
-			oss << L"\n";
+			this->TextBuffer += L"\n";
 
 		const int nSec = rechargeTime % 60;
 		const int nMin = rechargeTime / 60;
 
-		oss << (showSth ? L" " : L"") << Phobos::UI::TimeLabel
-			<< std::setw(2) << std::setfill(L'0') << nMin << L":"
-			<< std::setw(2) << std::setfill(L'0') << nSec;
+		if (showSth)
+			this->TextBuffer += L' ';
+
+		this->TextBuffer += Phobos::UI::TimeLabel;
+		AppendTimePair(this->TextBuffer, nMin, nSec);
 		showSth = true;
 	}
 
@@ -198,17 +267,22 @@ void PhobosToolTip::HelpText_Super(int swidx)
 	if (sw_shots > 0)
 	{
 		if (!showSth)
-			oss << L"\n";
+			this->TextBuffer += L"\n";
 
 		wchar_t buffer[64];
 		swprintf_s(buffer, Phobos::UI::SWShotsFormat, remain_shots, sw_shots);
-		oss << (showSth ? L" " : L"") << buffer;
+
+		if (showSth)
+			this->TextBuffer += L' ';
+
+		this->TextBuffer += buffer;
 	}
 
 	if (auto const pDesc = this->GetUIDescription(pData))
-		oss << L"\n" << pDesc;
-
-	this->TextBuffer = oss.str();
+	{
+		this->TextBuffer += L"\n";
+		this->TextBuffer += pDesc;
+	}
 }
 
 // Hooks
@@ -222,7 +296,7 @@ DEFINE_HOOK(0x6A9316, SidebarClass_StripClass_HelpText, 0x6)
 
 	GET(StripClass*, pThis, EAX);
 	PhobosToolTip::Instance.HelpText(pThis->Cameos[0]); // pStrip->Cameos[nID] in fact
-	R->EAX(L"X");
+	R->EAX(IsToolTipTextBlank(PhobosToolTip::Instance.GetBuffer()) ? nullptr : L"X");
 	return 0x6A93DE;
 }
 
@@ -261,12 +335,36 @@ DEFINE_HOOK(0x4AE51E, DisplayClass_GetToolTip_HelpText, 0x6)
 	return 0;
 }
 
+DEFINE_HOOK(0x724B06, ToolTipManager_Process_SkipEmptyText, 0x6)
+{
+	enum { CopyText = 0x724B19, ClearToolTip = 0x724B60 };
+
+	GET(const wchar_t*, pText, EAX);
+
+	if (IsToolTipTextBlank(pText))
+		return ClearToolTip;
+
+	R->EDI(pText);
+	return CopyText;
+}
+
 // TODO: reimplement CCToolTip::Draw2 completely
 
 DEFINE_HOOK(0x478EE1, CCToolTip_Draw2_SetBuffer, 0x6)
 {
+	enum { SkipDraw = 0x479041 };
+
+	auto text = R->EDI<const wchar_t*>();
+
 	if (PhobosToolTip::Instance.IsEnabled() && PhobosToolTip::Instance.IsCameo)
-		R->EDI(PhobosToolTip::Instance.GetBuffer());
+	{
+		text = PhobosToolTip::Instance.GetBuffer();
+		R->EDI(text);
+	}
+
+	if (!text || !*text)
+		return SkipDraw;
+
 	return 0;
 }
 
