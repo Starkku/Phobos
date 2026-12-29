@@ -414,6 +414,7 @@ void RulesExt::ExtData::LoadBeforeTypeData(RulesClass* pThis, CCINIClass* pINI)
 	this->BuildingTypeSelectable.Read(exINI, GameStrings::General, "BuildingTypeSelectable");
 
 	this->UseSidebarRadarOffsetFix.Read(exINI, GameStrings::AudioVisual, "UseSidebarRadarOffsetFix");
+	this->TiberiumSpreadFix.Read(exINI, GameStrings::General, "TiberiumSpreadFix");
 
 	this->ProneSpeed_Crawls.Read(exINI, GameStrings::General, "ProneSpeed.Crawls");
 	this->ProneSpeed_NoCrawls.Read(exINI, GameStrings::General, "ProneSpeed.NoCrawls");
@@ -1201,6 +1202,7 @@ void RulesExt::ExtData::Serialize(T& Stm)
 		.Process(this->RevealHouses)
 		.Process(this->MissileKeepTargetCoord)
 		.Process(this->UseSidebarRadarOffsetFix)
+		.Process(this->TiberiumSpreadFix)
 		.Process(this->ExtendedBuildingPlacing)
 		.Process(this->AI_Power_AffectedByEnhancers)
 		.Process(this->AI_BasePlan_Rebuild)

@@ -2091,6 +2091,7 @@ PreserveCSFWhitespace=false      ; boolean
 - Fixed the bug that computer player record cannot be log normally in non English mode (by NetsuNegi)
 - Observer can see IvanBomb that's attached by any house (by NetsuNegi)
 - Fixed crashes and freezes caused by Tiberium growth and spread (by FS-21)
+- Fixed the bug where Tiberium can't spread properly (by FS-21)
 - Fixed Tiberium types not supporting overrides in map and game mode INIs (by FS-21)
 - [Sidebar radar horizontal offset](User-Interface.md#sidebar-radar-horizontal-offset) (by TwinkleStar)
 - Fixed `HealBase` crates causing full-health objects to scatter (by Noble_Fish)
@@ -2139,6 +2140,7 @@ PreserveCSFWhitespace=false      ; boolean
 - Allowed TerrainType to use `Foundation=Custom` (by Noble_Fish)
 - Fixed deployed infantry above the ground taking zero damage from ordinary warheads when using Ares (by TTopoo)
 - Allowed `SW.AllowAI` to be defined based on AI's difficulties (by Ollerus)
+- Enhanced Ares' ability to infiltrate radar buildings as a spy (by FlyStar)
 - `SW.AITargeting=PsychicDominator` superweapons now ignore `Insignificant=true` as well as owned by `MultiplayPassive=true` house targets (by Starkku)
 - [Additional customizations for certain AI superweapon targeting modes](New-or-Enhanced-Logics.md#ai-superweapon-targeting-customizations) (by Starkku)
 ```
